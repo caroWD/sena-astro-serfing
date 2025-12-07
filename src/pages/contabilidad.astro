@@ -1,0 +1,244 @@
+---
+import Layout from '../layouts/Layout.astro'
+---
+
+<Layout pageTitle="Contabilidad">
+  <div class="relative min-h-screen w-full flex-col">
+    <!-- Top App Bar -->
+    <div
+      class="bg-background-light dark:bg-background-dark border-border-light/50 dark:border-border-dark/50 sticky top-0 z-10 flex items-center justify-between border-b p-4 pb-2"
+    >
+      <div class="flex size-12 shrink-0 items-center justify-start">
+        <span class="material-symbols-outlined text-text-light dark:text-text-dark">menu</span>
+      </div>
+      <h2 class="text-text-light dark:text-text-dark text-lg font-bold">Accounting</h2>
+      <div class="flex w-12 items-center justify-end">
+        <button
+          class="text-text-light dark:text-text-dark flex h-12 w-12 cursor-pointer items-center justify-center overflow-hidden rounded-full"
+        >
+          <span class="material-symbols-outlined">settings</span>
+        </button>
+      </div>
+    </div>
+    <!-- Segmented Buttons / Date Range Selector -->
+    <div class="bg-background-light dark:bg-background-dark px-4 py-4">
+      <div
+        class="flex h-10 flex-1 items-center justify-center rounded-lg bg-gray-200 p-1 dark:bg-gray-800"
+      >
+        <label
+          class="text-text-secondary-light dark:text-text-secondary-dark has-checked:bg-card-light dark:has-checked:bg-card-dark has-checked:text-text-light dark:has-checked:text-text-dark flex h-full grow cursor-pointer items-center justify-center overflow-hidden rounded-md px-2 text-sm font-medium transition-colors has-checked:shadow-sm"
+        >
+          <span class="truncate">This Month</span>
+          <input
+            checked=""
+            class="invisible w-0"
+            name="date-range"
+            type="radio"
+            value="This Month"
+          />
+        </label>
+        <label
+          class="text-text-secondary-light dark:text-text-secondary-dark has-checked:bg-card-light dark:has-checked:bg-card-dark has-checked:text-text-light dark:has-checked:text-text-dark flex h-full grow cursor-pointer items-center justify-center overflow-hidden rounded-md px-2 text-sm font-medium transition-colors has-checked:shadow-sm"
+        >
+          <span class="truncate">This Quarter</span>
+          <input class="invisible w-0" name="date-range" type="radio" value="This Quarter" />
+        </label>
+        <label
+          class="text-text-secondary-light dark:text-text-secondary-dark has-checked:bg-card-light dark:has-checked:bg-card-dark has-checked:text-text-light dark:has-checked:text-text-dark flex h-full grow cursor-pointer items-center justify-center overflow-hidden rounded-md px-2 text-sm font-medium transition-colors has-checked:shadow-sm"
+        >
+          <span class="truncate">This Year</span>
+          <input class="invisible w-0" name="date-range" type="radio" value="This Year" />
+        </label>
+      </div>
+    </div>
+    <!-- Stats / KPI Cards -->
+    <div class="flex flex-wrap gap-4 p-4 pt-0">
+      <div
+        class="bg-card-light dark:bg-card-dark border-border-light/50 dark:border-border-dark/50 flex min-w-[158px] flex-1 flex-col gap-2 rounded-xl border p-4 shadow-sm"
+      >
+        <p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium">
+          Income
+        </p>
+        <p class="text-text-light dark:text-text-dark text-2xl font-bold tracking-tight">
+          $12,450.00
+        </p>
+        <div class="flex items-center gap-1">
+          <span class="material-symbols-outlined text-accent-green text-base">arrow_upward</span>
+          <p class="text-accent-green text-sm font-medium">+5.2%</p>
+        </div>
+      </div>
+      <div
+        class="bg-card-light dark:bg-card-dark border-border-light/50 dark:border-border-dark/50 flex min-w-[158px] flex-1 flex-col gap-2 rounded-xl border p-4 shadow-sm"
+      >
+        <p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium">
+          Expenses
+        </p>
+        <p class="text-text-light dark:text-text-dark text-2xl font-bold tracking-tight">
+          $8,230.00
+        </p>
+        <div class="flex items-center gap-1">
+          <span class="material-symbols-outlined text-accent-red text-base">arrow_downward</span>
+          <p class="text-accent-red text-sm font-medium">-1.8%</p>
+        </div>
+      </div>
+      <div
+        class="bg-card-light dark:bg-card-dark border-border-light/50 dark:border-border-dark/50 flex w-full flex-col gap-2 rounded-xl border p-4 shadow-sm"
+      >
+        <p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium">
+          Net Profit
+        </p>
+        <p class="text-text-light dark:text-text-dark text-2xl font-bold tracking-tight">
+          $4,220.00
+        </p>
+        <div class="flex items-center gap-1">
+          <span class="material-symbols-outlined text-accent-green text-base">arrow_upward</span>
+          <p class="text-accent-green text-sm font-medium">+12.5%</p>
+        </div>
+      </div>
+    </div>
+    <!-- Chart -->
+    <div class="flex flex-col gap-4 px-4 py-2">
+      <div
+        class="bg-card-light dark:bg-card-dark border-border-light/50 dark:border-border-dark/50 flex min-w-72 flex-1 flex-col gap-4 rounded-xl border p-4 shadow-sm"
+      >
+        <div class="flex items-start justify-between">
+          <div>
+            <p class="text-text-light dark:text-text-dark text-base font-bold">
+              Income vs. Expenses
+            </p>
+            <p class="text-text-secondary-light dark:text-text-secondary-dark text-sm">
+              This Month
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <div class="flex items-center gap-1">
+              <div class="bg-primary size-2 rounded-full"></div>
+              <span class="text-text-secondary-light dark:text-text-secondary-dark text-xs"
+                >Income</span
+              >
+            </div>
+            <div class="flex items-center gap-1">
+              <div class="bg-accent-red size-2 rounded-full"></div>
+              <span class="text-text-secondary-light dark:text-text-secondary-dark text-xs"
+                >Expenses</span
+              >
+            </div>
+          </div>
+        </div>
+        <div class="grid min-h-[180px] grid-flow-col items-end justify-items-center gap-3 pt-4">
+          <div class="flex h-full w-full flex-col-reverse items-center gap-1">
+            <div class="bg-primary w-full rounded" style="height: 50%;"></div>
+            <div class="bg-accent-red w-full rounded" style="height: 35%;"></div>
+          </div>
+          <div class="flex h-full w-full flex-col-reverse items-center gap-1">
+            <div class="bg-primary w-full rounded" style="height: 70%;"></div>
+            <div class="bg-accent-red w-full rounded" style="height: 40%;"></div>
+          </div>
+          <div class="flex h-full w-full flex-col-reverse items-center gap-1">
+            <div class="bg-primary w-full rounded" style="height: 90%;"></div>
+            <div class="bg-accent-red w-full rounded" style="height: 60%;"></div>
+          </div>
+          <div class="flex h-full w-full flex-col-reverse items-center gap-1">
+            <div class="bg-primary w-full rounded" style="height: 80%;"></div>
+            <div class="bg-accent-red w-full rounded" style="height: 65%;"></div>
+          </div>
+        </div>
+        <div class="-mt-2 grid grid-flow-col justify-items-center gap-3">
+          <p class="text-text-secondary-light dark:text-text-secondary-dark text-xs font-medium">
+            Week 1
+          </p>
+          <p class="text-text-secondary-light dark:text-text-secondary-dark text-xs font-medium">
+            Week 2
+          </p>
+          <p class="text-text-secondary-light dark:text-text-secondary-dark text-xs font-medium">
+            Week 3
+          </p>
+          <p class="text-text-secondary-light dark:text-text-secondary-dark text-xs font-medium">
+            Week 4
+          </p>
+        </div>
+      </div>
+    </div>
+    <!-- Section Header -->
+    <h3 class="text-text-light dark:text-text-dark px-4 pt-4 pb-2 text-lg font-bold">
+      Financial Reports
+    </h3>
+    <!-- Report Links List -->
+    <div class="flex flex-col gap-2 px-4 pb-24">
+      <a
+        class="bg-card-light dark:bg-card-dark border-border-light/50 dark:border-border-dark/50 flex items-center justify-between rounded-xl border p-4 shadow-sm"
+        href="#"
+      >
+        <div class="flex items-center gap-4">
+          <div
+            class="bg-primary/10 text-primary flex size-10 items-center justify-center rounded-full"
+          >
+            <span class="material-symbols-outlined">request_quote</span>
+          </div>
+          <span class="text-text-light dark:text-text-dark font-medium">Profit &amp; Loss</span>
+        </div>
+        <span
+          class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark"
+          >chevron_right</span
+        >
+      </a>
+      <a
+        class="bg-card-light dark:bg-card-dark border-border-light/50 dark:border-border-dark/50 flex items-center justify-between rounded-xl border p-4 shadow-sm"
+        href="#"
+      >
+        <div class="flex items-center gap-4">
+          <div
+            class="bg-primary/10 text-primary flex size-10 items-center justify-center rounded-full"
+          >
+            <span class="material-symbols-outlined">account_balance</span>
+          </div>
+          <span class="text-text-light dark:text-text-dark font-medium">Balance Sheet</span>
+        </div>
+        <span
+          class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark"
+          >chevron_right</span
+        >
+      </a>
+      <a
+        class="bg-card-light dark:bg-card-dark border-border-light/50 dark:border-border-dark/50 flex items-center justify-between rounded-xl border p-4 shadow-sm"
+        href="#"
+      >
+        <div class="flex items-center gap-4">
+          <div
+            class="bg-primary/10 text-primary flex size-10 items-center justify-center rounded-full"
+          >
+            <span class="material-symbols-outlined">water_drop</span>
+          </div>
+          <span class="text-text-light dark:text-text-dark font-medium">Cash Flow Statement</span>
+        </div>
+        <span
+          class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark"
+          >chevron_right</span
+        >
+      </a>
+      <a
+        class="bg-card-light dark:bg-card-dark border-border-light/50 dark:border-border-dark/50 flex items-center justify-between rounded-xl border p-4 shadow-sm"
+        href="#"
+      >
+        <div class="flex items-center gap-4">
+          <div
+            class="bg-primary/10 text-primary flex size-10 items-center justify-center rounded-full"
+          >
+            <span class="material-symbols-outlined">receipt_long</span>
+          </div>
+          <span class="text-text-light dark:text-text-dark font-medium">Tax Report</span>
+        </div>
+        <span
+          class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark"
+          >chevron_right</span
+        >
+      </a>
+    </div>
+    <!-- Floating Action Button (FAB) -->
+    <button
+      class="bg-primary fixed right-6 bottom-6 flex h-14 w-14 items-center justify-center rounded-full text-white shadow-lg"
+    >
+      <span class="material-symbols-outlined" style="font-size: 28px;">add</span>
+    </button>
+  </div>
+</Layout>

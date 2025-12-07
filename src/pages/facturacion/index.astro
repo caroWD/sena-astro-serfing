@@ -1,0 +1,191 @@
+---
+import Layout from '../../layouts/Layout.astro'
+---
+
+<Layout pageTitle="Facturación">
+  <div
+    class="bg-background-light dark:bg-background-dark group/design-root relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden"
+  >
+    <!-- Top App Bar -->
+    <div
+      class="bg-background-light/80 dark:bg-background-dark/80 sticky top-0 z-10 flex items-center justify-between border-b border-gray-200/80 p-4 pb-3 backdrop-blur-sm dark:border-gray-800/80"
+    >
+      <button
+        class="flex h-10 w-10 items-center justify-center rounded-full text-gray-800 dark:text-gray-200"
+      >
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+      <h1 class="text-lg font-bold text-gray-900 dark:text-gray-100">Invoicing</h1>
+      <button
+        class="flex h-10 w-10 items-center justify-center rounded-full text-gray-800 dark:text-gray-200"
+      >
+        <span class="material-symbols-outlined">search</span>
+      </button>
+    </div>
+    <!-- Stats Section -->
+    <div class="flex flex-wrap gap-4 p-4">
+      <div
+        class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-lg bg-white p-5 shadow-sm dark:bg-gray-800/50"
+      >
+        <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Overdue Amount</p>
+        <p class="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">$12,450.00</p>
+      </div>
+      <div
+        class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-lg bg-white p-5 shadow-sm dark:bg-gray-800/50"
+      >
+        <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Drafts</p>
+        <p class="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">15</p>
+      </div>
+      <div
+        class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-lg bg-white p-5 shadow-sm dark:bg-gray-800/50"
+      >
+        <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Awaiting Payment</p>
+        <p class="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">28</p>
+      </div>
+    </div>
+    <!-- Segmented Buttons / Filters -->
+    <div class="flex px-4 py-3">
+      <div
+        class="flex h-10 flex-1 items-center justify-center rounded-lg bg-gray-100 p-1 dark:bg-gray-800"
+      >
+        <label
+          class="has-checked:text-primary flex h-full grow cursor-pointer items-center justify-center overflow-hidden rounded-md px-2 text-sm leading-normal font-medium text-gray-500 has-checked:bg-white has-checked:shadow-sm dark:text-gray-400 dark:has-checked:bg-gray-700 dark:has-checked:text-white"
+        >
+          <span class="truncate">All</span>
+          <input checked="" class="invisible w-0" name="invoice-filter" type="radio" value="All" />
+        </label>
+        <label
+          class="has-checked:text-primary flex h-full grow cursor-pointer items-center justify-center overflow-hidden rounded-md px-2 text-sm leading-normal font-medium text-gray-500 has-checked:bg-white has-checked:shadow-sm dark:text-gray-400 dark:has-checked:bg-gray-700 dark:has-checked:text-white"
+        >
+          <span class="truncate">Sent</span>
+          <input class="invisible w-0" name="invoice-filter" type="radio" value="Sent" />
+        </label>
+        <label
+          class="has-checked:text-primary flex h-full grow cursor-pointer items-center justify-center overflow-hidden rounded-md px-2 text-sm leading-normal font-medium text-gray-500 has-checked:bg-white has-checked:shadow-sm dark:text-gray-400 dark:has-checked:bg-gray-700 dark:has-checked:text-white"
+        >
+          <span class="truncate">Paid</span>
+          <input class="invisible w-0" name="invoice-filter" type="radio" value="Paid" />
+        </label>
+        <label
+          class="has-checked:text-primary flex h-full grow cursor-pointer items-center justify-center overflow-hidden rounded-md px-2 text-sm leading-normal font-medium text-gray-500 has-checked:bg-white has-checked:shadow-sm dark:text-gray-400 dark:has-checked:bg-gray-700 dark:has-checked:text-white"
+        >
+          <span class="truncate">Overdue</span>
+          <input class="invisible w-0" name="invoice-filter" type="radio" value="Overdue" />
+        </label>
+      </div>
+    </div>
+    <!-- Invoice List -->
+    <div class="flex flex-col gap-3 px-4 pb-24">
+      <!-- Invoice Item 1: Overdue -->
+      <div class="flex items-center gap-4 rounded-lg bg-white p-4 shadow-sm dark:bg-gray-800/50">
+        <div
+          class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-600 dark:bg-red-900/40 dark:text-red-400"
+        >
+          <span class="material-symbols-outlined">description</span>
+        </div>
+        <div class="flex grow flex-col justify-center">
+          <div class="flex items-center justify-between">
+            <p class="text-base font-semibold text-gray-900 dark:text-gray-100">INV-007</p>
+            <p class="text-base font-semibold text-gray-900 dark:text-gray-100">$1,250.00</p>
+          </div>
+          <div class="flex items-center justify-between">
+            <p class="line-clamp-1 text-sm text-gray-600 dark:text-gray-400">Client: Acme Inc.</p>
+            <div
+              class="flex items-center gap-1.5 rounded-full bg-red-100 px-2 py-0.5 dark:bg-red-900/40"
+            >
+              <div class="h-1.5 w-1.5 rounded-full bg-red-500 dark:bg-red-400"></div>
+              <p class="text-xs font-medium text-red-600 dark:text-red-300">Overdue</p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Due: 25 Dec 2023</p>
+        </div>
+      </div>
+      <!-- Invoice Item 2: Paid -->
+      <div class="flex items-center gap-4 rounded-lg bg-white p-4 shadow-sm dark:bg-gray-800/50">
+        <div
+          class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-600 dark:bg-green-900/40 dark:text-green-400"
+        >
+          <span class="material-symbols-outlined">description</span>
+        </div>
+        <div class="flex grow flex-col justify-center">
+          <div class="flex items-center justify-between">
+            <p class="text-base font-semibold text-gray-900 dark:text-gray-100">INV-006</p>
+            <p class="text-base font-semibold text-gray-900 dark:text-gray-100">$3,500.00</p>
+          </div>
+          <div class="flex items-center justify-between">
+            <p class="line-clamp-1 text-sm text-gray-600 dark:text-gray-400">
+              Client: Stark Industries
+            </p>
+            <div
+              class="flex items-center gap-1.5 rounded-full bg-green-100 px-2 py-0.5 dark:bg-green-900/40"
+            >
+              <div class="h-1.5 w-1.5 rounded-full bg-green-500 dark:bg-green-400"></div>
+              <p class="text-xs font-medium text-green-600 dark:text-green-300">Paid</p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Paid: 15 Dec 2023</p>
+        </div>
+      </div>
+      <!-- Invoice Item 3: Awaiting Payment -->
+      <div class="flex items-center gap-4 rounded-lg bg-white p-4 shadow-sm dark:bg-gray-800/50">
+        <div
+          class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-600 dark:bg-amber-900/40 dark:text-amber-400"
+        >
+          <span class="material-symbols-outlined">description</span>
+        </div>
+        <div class="flex grow flex-col justify-center">
+          <div class="flex items-center justify-between">
+            <p class="text-base font-semibold text-gray-900 dark:text-gray-100">INV-005</p>
+            <p class="text-base font-semibold text-gray-900 dark:text-gray-100">$875.50</p>
+          </div>
+          <div class="flex items-center justify-between">
+            <p class="line-clamp-1 text-sm text-gray-600 dark:text-gray-400">
+              Client: Wayne Enterprises
+            </p>
+            <div
+              class="flex items-center gap-1.5 rounded-full bg-amber-100 px-2 py-0.5 dark:bg-amber-900/40"
+            >
+              <div class="h-1.5 w-1.5 rounded-full bg-amber-500 dark:bg-amber-400"></div>
+              <p class="text-xs font-medium text-amber-600 dark:text-amber-300">Awaiting</p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Due: 10 Jan 2024</p>
+        </div>
+      </div>
+      <!-- Invoice Item 4: Draft -->
+      <div class="flex items-center gap-4 rounded-lg bg-white p-4 shadow-sm dark:bg-gray-800/50">
+        <div
+          class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500 dark:bg-gray-700/60 dark:text-gray-400"
+        >
+          <span class="material-symbols-outlined">description</span>
+        </div>
+        <div class="flex grow flex-col justify-center">
+          <div class="flex items-center justify-between">
+            <p class="text-base font-semibold text-gray-900 dark:text-gray-100">INV-004</p>
+            <p class="text-base font-semibold text-gray-900 dark:text-gray-100">$2,100.00</p>
+          </div>
+          <div class="flex items-center justify-between">
+            <p class="line-clamp-1 text-sm text-gray-600 dark:text-gray-400">
+              Client: Cyberdyne Systems
+            </p>
+            <div
+              class="flex items-center gap-1.5 rounded-full bg-gray-200 px-2 py-0.5 dark:bg-gray-700"
+            >
+              <div class="h-1.5 w-1.5 rounded-full bg-gray-500 dark:bg-gray-400"></div>
+              <p class="text-xs font-medium text-gray-600 dark:text-gray-300">Draft</p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Created: 02 Jan 2024</p>
+        </div>
+      </div>
+    </div>
+    <!-- Floating Action Button -->
+    <div class="fixed right-6 bottom-6">
+      <button
+        class="flex h-14 w-14 items-center justify-center rounded-full bg-blue-700 text-white shadow-lg transition-transform hover:scale-105 active:scale-95"
+      >
+        <span class="material-symbols-outlined text-3xl">add</span>
+      </button>
+    </div>
+  </div>
+</Layout>

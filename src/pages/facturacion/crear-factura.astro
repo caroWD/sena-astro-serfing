@@ -1,0 +1,221 @@
+---
+import Layout from '../../layouts/Layout.astro'
+---
+
+<Layout pageTitle="Crear Factura">
+  <div class="relative flex min-h-screen w-full flex-col">
+    <!-- Top App Bar -->
+    <header
+      class="border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark sticky top-0 z-10 flex h-14 items-center justify-between border-b px-4"
+    >
+      <button
+        class="text-text-primary-light dark:text-text-primary-dark flex items-center justify-center p-2"
+      >
+        <span class="material-symbols-outlined text-2xl">arrow_back</span>
+      </button>
+      <h1 class="text-text-primary-light dark:text-text-primary-dark text-lg font-bold">
+        Create Invoice
+      </h1>
+      <div class="w-10"></div>
+    </header>
+    <main class="flex-1 pb-28">
+      <!-- Segmented Buttons -->
+      <div class="p-4">
+        <div
+          class="flex h-10 w-full items-center justify-center rounded-lg bg-gray-200 p-1 dark:bg-gray-700"
+        >
+          <label
+            class="bg-card-light dark:bg-card-dark text-text-primary-light dark:text-text-primary-dark has-checked:bg-primary flex h-full flex-1 cursor-pointer items-center justify-center rounded-md text-sm font-medium shadow-sm has-checked:text-white"
+          >
+            <span>Invoice</span>
+            <input checked="" class="sr-only" name="document_type" type="radio" value="Invoice" />
+          </label>
+          <label
+            class="text-text-secondary-light dark:text-text-secondary-dark has-checked:bg-primary flex h-full flex-1 cursor-pointer items-center justify-center rounded-md text-sm font-medium has-checked:text-white"
+          >
+            <span>Quote</span>
+            <input class="sr-only" name="document_type" type="radio" value="Quote" />
+          </label>
+        </div>
+      </div>
+      <!-- Form Fields -->
+      <div class="space-y-4 px-4">
+        <!-- Client Selection -->
+        <div class="flex w-full flex-col">
+          <label
+            class="text-text-primary-light dark:text-text-primary-dark mb-1.5 text-sm font-medium"
+            for="client">Client</label
+          >
+          <div class="relative flex w-full items-center">
+            <input
+              class="border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark text-text-primary-light dark:text-text-primary-dark placeholder:text-text-secondary-light dark:placeholder:text-text-secondary-dark focus:border-primary focus:ring-primary h-12 w-full rounded-lg border p-3 pr-10 focus:ring-1"
+              id="client"
+              placeholder="Select a client"
+              type="text"
+            />
+            <span
+              class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark pointer-events-none absolute right-3"
+              >search</span
+            >
+          </div>
+        </div>
+        <!-- Invoice Number -->
+        <div class="flex w-full flex-col">
+          <label
+            class="text-text-primary-light dark:text-text-primary-dark mb-1.5 text-sm font-medium"
+            for="invoice_number">Invoice Number</label
+          >
+          <input
+            class="border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark text-text-primary-light dark:text-text-primary-dark placeholder:text-text-secondary-light dark:placeholder:text-text-secondary-dark focus:border-primary focus:ring-primary h-12 w-full rounded-lg border p-3 focus:ring-1"
+            id="invoice_number"
+            type="text"
+            value="INV-2024-0012"
+          />
+        </div>
+        <!-- Date Fields -->
+        <div class="grid grid-cols-2 gap-4">
+          <div class="flex w-full flex-col">
+            <label
+              class="text-text-primary-light dark:text-text-primary-dark mb-1.5 text-sm font-medium"
+              for="issue_date">Issue Date</label
+            >
+            <input
+              class="border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark text-text-primary-light dark:text-text-primary-dark focus:border-primary focus:ring-primary h-12 w-full rounded-lg border p-3 focus:ring-1"
+              id="issue_date"
+              type="date"
+              value="2024-10-26"
+            />
+          </div>
+          <div class="flex w-full flex-col">
+            <label
+              class="text-text-primary-light dark:text-text-primary-dark mb-1.5 text-sm font-medium"
+              for="due_date">Due Date</label
+            >
+            <input
+              class="border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark text-text-primary-light dark:text-text-primary-dark focus:border-primary focus:ring-primary h-12 w-full rounded-lg border p-3 focus:ring-1"
+              id="due_date"
+              type="date"
+              value="2024-11-25"
+            />
+          </div>
+        </div>
+      </div>
+      <!-- Line Items Section -->
+      <div class="mt-6 px-4">
+        <div class="mb-3 flex items-center justify-between">
+          <h2 class="text-text-primary-light dark:text-text-primary-dark text-lg font-bold">
+            Items
+          </h2>
+          <button
+            class="bg-primary/20 text-primary flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-semibold"
+          >
+            <span class="material-symbols-outlined text-lg">add</span>
+            Add Item
+          </button>
+        </div>
+        <!-- Item List -->
+        <div class="space-y-3">
+          <!-- Item Card 1 -->
+          <div
+            class="border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark flex items-center justify-between rounded-lg border p-3"
+          >
+            <div>
+              <p class="text-text-primary-light dark:text-text-primary-dark font-semibold">
+                UI/UX Design Package
+              </p>
+              <p class="text-text-secondary-light dark:text-text-secondary-dark text-sm">
+                1 x $1,200.00
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <p class="text-text-primary-light dark:text-text-primary-dark font-semibold">
+                $1,200.00
+              </p>
+              <button class="p-1 text-red-500">
+                <span class="material-symbols-outlined text-xl">delete</span>
+              </button>
+            </div>
+          </div>
+          <!-- Item Card 2 -->
+          <div
+            class="border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark flex items-center justify-between rounded-lg border p-3"
+          >
+            <div>
+              <p class="text-text-primary-light dark:text-text-primary-dark font-semibold">
+                Frontend Development
+              </p>
+              <p class="text-text-secondary-light dark:text-text-secondary-dark text-sm">
+                20 hrs x $50.00
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <p class="text-text-primary-light dark:text-text-primary-dark font-semibold">
+                $1,000.00
+              </p>
+              <button class="p-1 text-red-500">
+                <span class="material-symbols-outlined text-xl">delete</span>
+              </button>
+            </div>
+          </div>
+          <!-- Empty State (Example, commented out) -->
+          <!-- 
+            <div class="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-border-light dark:border-border-dark py-10 text-center">
+              <span class="material-symbols-outlined text-4xl text-text-secondary-light dark:text-text-secondary-dark">receipt_long</span>
+              <p class="mt-2 font-medium text-text-primary-light dark:text-text-primary-dark">No items added</p>
+              <p class="text-sm text-text-secondary-light dark:text-text-secondary-dark">Tap 'Add Item' to get started.</p>
+            </div>
+          -->
+        </div>
+      </div>
+      <!-- Totals Summary Card -->
+      <div class="mt-6 px-4">
+        <div
+          class="border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark rounded-xl border p-4"
+        >
+          <div class="space-y-3">
+            <div class="text-text-primary-light dark:text-text-primary-dark flex justify-between">
+              <span class="text-text-secondary-light dark:text-text-secondary-dark">Subtotal</span>
+              <span>$2,200.00</span>
+            </div>
+            <div class="text-text-primary-light dark:text-text-primary-dark flex justify-between">
+              <span class="text-text-secondary-light dark:text-text-secondary-dark"
+                >Tax (VAT 20%)</span
+              >
+              <span>$440.00</span>
+            </div>
+            <div class="bg-border-light dark:bg-border-dark my-3 h-px"></div>
+            <div
+              class="text-text-primary-light dark:text-text-primary-dark flex justify-between text-lg font-bold"
+            >
+              <span>Total</span>
+              <span>$2,640.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Notes/Terms Field -->
+      <div class="mt-6 px-4">
+        <div class="flex w-full flex-col">
+          <label
+            class="text-text-primary-light dark:text-text-primary-dark mb-1.5 text-sm font-medium"
+            for="notes">Notes / Terms</label
+          >
+          <textarea
+            class="border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark text-text-primary-light dark:text-text-primary-dark placeholder:text-text-secondary-light dark:placeholder:text-text-secondary-dark focus:border-primary focus:ring-primary w-full rounded-lg border p-3 focus:ring-1"
+            id="notes"
+            placeholder="Add notes or payment terms..."
+            rows="3"></textarea>
+        </div>
+      </div>
+    </main>
+    <!-- Floating Action Button -->
+    <footer
+      class="bg-background-light/80 dark:bg-background-dark/80 fixed right-0 bottom-0 left-0 z-10 p-4 backdrop-blur-sm"
+    >
+      <button
+        class="shadow-primary/30 active:bg-primary/90 h-14 w-full rounded-xl bg-blue-700 text-lg font-bold text-white shadow-lg"
+        >Save Invoice</button
+      >
+    </footer>
+  </div>
+</Layout>

@@ -1,0 +1,226 @@
+---
+import Layout from '../layouts/Layout.astro'
+---
+
+<Layout pageTitle="Ventas">
+  <div
+    class="bg-background-light dark:bg-background-dark group/design-root relative flex h-auto min-h-screen w-full flex-col"
+  >
+    <!-- Top App Bar -->
+    <div
+      class="bg-background-light dark:bg-background-dark sticky top-0 z-10 flex items-center justify-between border-b border-gray-200 p-4 pb-3 dark:border-gray-800"
+    >
+      <h1 class="text-xl font-bold text-gray-900 dark:text-gray-100">Sales Dashboard</h1>
+      <div class="flex items-center gap-2 rounded-lg bg-gray-100 px-3 py-2 dark:bg-gray-800">
+        <p class="text-sm font-medium text-gray-800 dark:text-gray-200">This Month</p>
+        <span class="material-symbols-outlined text-xl text-gray-500 dark:text-gray-400"
+          >expand_more</span
+        >
+      </div>
+    </div>
+    <!-- Main Content -->
+    <main class="flex flex-col gap-6 p-4">
+      <!-- Stats Grid -->
+      <div class="grid grid-cols-2 gap-4">
+        <div
+          class="flex flex-col gap-2 rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900"
+        >
+          <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Total Revenue</p>
+          <p class="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">$48,942</p>
+          <div class="flex items-center gap-1">
+            <span class="material-symbols-outlined text-base text-green-500">arrow_upward</span>
+            <p class="text-sm font-medium text-green-500">+12.5%</p>
+          </div>
+        </div>
+        <div
+          class="flex flex-col gap-2 rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900"
+        >
+          <p class="text-sm font-medium text-gray-600 dark:text-gray-400">New Customers</p>
+          <p class="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">384</p>
+          <div class="flex items-center gap-1">
+            <span class="material-symbols-outlined text-base text-red-500">arrow_downward</span>
+            <p class="text-sm font-medium text-red-500">-1.8%</p>
+          </div>
+        </div>
+        <div
+          class="flex flex-col gap-2 rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900"
+        >
+          <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Avg. Order</p>
+          <p class="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">$127.45</p>
+          <div class="flex items-center gap-1">
+            <span class="material-symbols-outlined text-base text-green-500">arrow_upward</span>
+            <p class="text-sm font-medium text-green-500">+3.2%</p>
+          </div>
+        </div>
+        <div
+          class="flex flex-col gap-2 rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900"
+        >
+          <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Total Orders</p>
+          <p class="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">3,128</p>
+          <div class="flex items-center gap-1">
+            <span class="material-symbols-outlined text-base text-green-500">arrow_upward</span>
+            <p class="text-sm font-medium text-green-500">+7.1%</p>
+          </div>
+        </div>
+      </div>
+      <!-- Revenue Chart -->
+      <div
+        class="flex flex-col gap-4 rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900"
+      >
+        <p class="text-base font-semibold text-gray-900 dark:text-gray-100">Revenue Trend</p>
+        <div class="grid h-40 grid-flow-col items-end justify-items-center gap-3 px-2 pt-4">
+          <div class="bg-primary/20 dark:bg-primary/30 w-full rounded-t-full" style="height: 30%;">
+          </div>
+          <div class="bg-primary/20 dark:bg-primary/30 w-full rounded-t-full" style="height: 50%;">
+          </div>
+          <div class="bg-primary w-full rounded-t-full" style="height: 80%;"></div>
+          <div class="bg-primary/20 dark:bg-primary/30 w-full rounded-t-full" style="height: 60%;">
+          </div>
+          <div class="bg-primary/20 dark:bg-primary/30 w-full rounded-t-full" style="height: 45%;">
+          </div>
+          <div class="bg-primary/20 dark:bg-primary/30 w-full rounded-t-full" style="height: 70%;">
+          </div>
+          <div class="bg-primary/20 dark:bg-primary/30 w-full rounded-t-full" style="height: 35%;">
+          </div>
+        </div>
+        <div class="grid grid-flow-col justify-items-center gap-3 px-2">
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Mon</p>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Tue</p>
+          <p class="text-xs font-medium text-gray-900 dark:text-gray-100">Wed</p>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Thu</p>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Fri</p>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Sat</p>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Sun</p>
+        </div>
+      </div>
+      <!-- Sales by Category Chart -->
+      <div
+        class="flex flex-col gap-4 rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900"
+      >
+        <p class="text-base font-semibold text-gray-900 dark:text-gray-100">Sales by Category</p>
+        <div class="flex items-center gap-6">
+          <div class="relative flex size-32 items-center justify-center">
+            <svg class="size-full -rotate-90 transform" viewBox="0 0 36 36">
+              <circle
+                class="stroke-current text-blue-200 dark:text-blue-800"
+                cx="18"
+                cy="18"
+                fill="none"
+                r="15.9155"
+                stroke-width="3"></circle>
+              <circle
+                class="stroke-current text-green-500"
+                cx="18"
+                cy="18"
+                fill="none"
+                r="15.9155"
+                stroke-dasharray="25, 100"
+                stroke-dashoffset="0"
+                stroke-width="3"></circle>
+              <circle
+                class="stroke-current text-yellow-500"
+                cx="18"
+                cy="18"
+                fill="none"
+                r="15.9155"
+                stroke-dasharray="35, 100"
+                stroke-dashoffset="-25"
+                stroke-width="3"></circle>
+              <circle
+                class="text-primary stroke-current"
+                cx="18"
+                cy="18"
+                fill="none"
+                r="15.9155"
+                stroke-dasharray="40, 100"
+                stroke-dashoffset="-60"
+                stroke-width="3"></circle>
+            </svg>
+            <div class="absolute flex flex-col items-center">
+              <span class="text-xs text-gray-500 dark:text-gray-400">Total</span>
+              <span class="text-xl font-bold text-gray-900 dark:text-gray-100">$48k</span>
+            </div>
+          </div>
+          <div class="flex flex-1 flex-col justify-center gap-3">
+            <div class="flex items-center gap-2">
+              <div class="bg-primary size-2 rounded-full"></div>
+              <p class="text-sm font-medium text-gray-700 dark:text-gray-300">Electronics</p>
+              <p class="ml-auto text-sm font-semibold text-gray-900 dark:text-gray-100">40%</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="size-2 rounded-full bg-yellow-500"></div>
+              <p class="text-sm font-medium text-gray-700 dark:text-gray-300">Apparel</p>
+              <p class="ml-auto text-sm font-semibold text-gray-900 dark:text-gray-100">35%</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="size-2 rounded-full bg-green-500"></div>
+              <p class="text-sm font-medium text-gray-700 dark:text-gray-300">Services</p>
+              <p class="ml-auto text-sm font-semibold text-gray-900 dark:text-gray-100">25%</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Recent Orders List -->
+      <div class="flex flex-col gap-2">
+        <h2 class="px-2 text-lg font-bold text-gray-900 dark:text-gray-100">Recent Orders</h2>
+        <div
+          class="flex flex-col divide-y divide-gray-200 overflow-hidden rounded-xl border border-gray-200 bg-white dark:divide-gray-800 dark:border-gray-800 dark:bg-gray-900"
+        >
+          <div class="flex items-center gap-4 p-4">
+            <div
+              class="bg-primary/10 dark:bg-primary/20 text-primary flex size-10 shrink-0 items-center justify-center rounded-full"
+            >
+              <span class="material-symbols-outlined text-xl">receipt_long</span>
+            </div>
+            <div class="flex flex-1 flex-col">
+              <p class="text-sm font-semibold text-gray-900 dark:text-gray-100">Order #82371</p>
+              <p class="text-sm text-gray-500 dark:text-gray-400">Olivia Martinez</p>
+            </div>
+            <div class="flex flex-col items-end">
+              <p class="text-sm font-semibold text-gray-900 dark:text-gray-100">$150.00</p>
+              <p class="text-xs text-green-500">Completed</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 p-4">
+            <div
+              class="bg-primary/10 dark:bg-primary/20 text-primary flex size-10 shrink-0 items-center justify-center rounded-full"
+            >
+              <span class="material-symbols-outlined text-xl">receipt_long</span>
+            </div>
+            <div class="flex flex-1 flex-col">
+              <p class="text-sm font-semibold text-gray-900 dark:text-gray-100">Order #82370</p>
+              <p class="text-sm text-gray-500 dark:text-gray-400">Ethan Williams</p>
+            </div>
+            <div class="flex flex-col items-end">
+              <p class="text-sm font-semibold text-gray-900 dark:text-gray-100">$89.50</p>
+              <p class="text-xs text-yellow-500">Pending</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 p-4">
+            <div
+              class="bg-primary/10 dark:bg-primary/20 text-primary flex size-10 shrink-0 items-center justify-center rounded-full"
+            >
+              <span class="material-symbols-outlined text-xl">receipt_long</span>
+            </div>
+            <div class="flex flex-1 flex-col">
+              <p class="text-sm font-semibold text-gray-900 dark:text-gray-100">Order #82369</p>
+              <p class="text-sm text-gray-500 dark:text-gray-400">Sophia Brown</p>
+            </div>
+            <div class="flex flex-col items-end">
+              <p class="text-sm font-semibold text-gray-900 dark:text-gray-100">$212.75</p>
+              <p class="text-xs text-green-500">Completed</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- Floating Action Button -->
+    <div class="fixed right-6 bottom-6">
+      <button
+        class="bg-primary flex h-14 w-14 items-center justify-center rounded-full text-white shadow-lg"
+      >
+        <span class="material-symbols-outlined">add</span>
+      </button>
+    </div>
+  </div>
+</Layout>

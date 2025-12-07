@@ -1,1 +1,59 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: '#3b82f6';
+  --color-background-light: '#f9fafb';
+  --color-background-dark: '#101622';
+  --color-text-primarylight: '#111827';
+  --color-text-primary-dark: '#f9fafb';
+  --color-text-secondary-light: '#6b7280';
+  --color-text-secondary-dark: '#9ca3af';
+  --colol-border-light: '#e2e8f0';
+  --color-border-dark: '#334155';
+  --color-card-light: '#ffffff';
+  --color-card-dark: '#1f2937';
+  --color-chip-light: '#e5e7eb';
+  --color-chip-dark: '#374151';
+  --color-accent-green: '#10b981';
+  --color-accent-red: '#ef4444';
+  --font-display:
+    'Manrope Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+body {
+  font-family: var(--font-display);
+  min-height: max(884px, 100dvh);
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined Variable', sans-serif;
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

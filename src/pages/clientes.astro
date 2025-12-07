@@ -1,0 +1,233 @@
+---
+import Layout from '../layouts/Layout.astro'
+---
+
+<Layout pageTitle="Clientes">
+  <div
+    class="group/design-root relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden"
+  >
+    <!-- Top App Bar -->
+    <div
+      class="bg-background-light dark:bg-background-dark border-border-light dark:border-border-dark sticky top-0 z-10 flex items-center justify-between border-b px-4 py-3"
+    >
+      <div
+        class="text-text-primary-light dark:text-text-primary-dark flex size-10 shrink-0 items-center justify-center"
+      >
+        <span class="material-symbols-outlined text-2xl">arrow_back_ios_new</span>
+      </div>
+      <h2
+        class="text-text-primary-light dark:text-text-primary-dark flex-1 text-center text-lg leading-tight font-bold tracking-[-0.015em]"
+      >
+        Clients
+      </h2>
+      <div class="flex size-10 shrink-0 items-center justify-center"></div>
+    </div>
+    <!-- Search Bar -->
+    <div class="px-4 py-3">
+      <label class="flex h-12 w-full min-w-40 flex-col">
+        <div
+          class="border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark flex h-full w-full flex-1 items-stretch rounded-xl border"
+        >
+          <div
+            class="text-text-secondary-light dark:text-text-secondary-dark flex items-center justify-center pl-4"
+          >
+            <span class="material-symbols-outlined text-2xl">search</span>
+          </div>
+          <input
+            class="form-input text-text-primary-light dark:text-text-primary-dark placeholder:text-text-secondary-light dark:placeholder:text-text-secondary-dark flex h-full w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl border-none bg-transparent px-2 text-base leading-normal font-normal focus:ring-0 focus:outline-0"
+            placeholder="Search by name, company..."
+            value=""
+          />
+        </div>
+      </label>
+    </div>
+    <!-- Filter Chips -->
+    <div class="flex items-center justify-between px-4 pb-4">
+      <div class="flex gap-2 overflow-x-auto pb-1">
+        <div
+          class="bg-primary flex h-8 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-lg pr-4 pl-4"
+        >
+          <p class="text-sm leading-normal font-medium text-white">All</p>
+        </div>
+        <div
+          class="bg-border-light dark:bg-border-dark flex h-8 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-lg pr-4 pl-4"
+        >
+          <p
+            class="text-text-secondary-light dark:text-text-secondary-dark text-sm leading-normal font-medium"
+          >
+            Active
+          </p>
+        </div>
+        <div
+          class="bg-border-light dark:bg-border-dark flex h-8 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-lg pr-4 pl-4"
+        >
+          <p
+            class="text-text-secondary-light dark:text-text-secondary-dark text-sm leading-normal font-medium"
+          >
+            Leads
+          </p>
+        </div>
+        <div
+          class="bg-border-light dark:bg-border-dark flex h-8 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-lg pr-4 pl-4"
+        >
+          <p
+            class="text-text-secondary-light dark:text-text-secondary-dark text-sm leading-normal font-medium"
+          >
+            Archived
+          </p>
+        </div>
+      </div>
+      <div class="shrink-0 pl-2">
+        <span
+          class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark text-2xl"
+          >swap_vert</span
+        >
+      </div>
+    </div>
+    <!-- Client List -->
+    <div class="flex flex-col gap-3 px-4 pb-24">
+      <!-- Client Card 1 -->
+      <div
+        class="bg-card-light dark:bg-card-dark border-border-light dark:border-border-dark active:bg-background-light dark:active:bg-background-dark/50 flex min-h-[72px] cursor-pointer items-center justify-between gap-4 rounded-xl border p-4 shadow-sm"
+      >
+        <div class="flex items-center gap-4">
+          <div
+            class="bg-primary/20 text-primary dark:bg-primary/30 flex h-14 w-14 items-center justify-center rounded-full dark:text-white"
+            data-alt="Client initials AP"
+          >
+            <span class="text-xl font-bold">AP</span>
+          </div>
+          <div class="flex flex-col justify-center">
+            <p
+              class="text-text-primary-light dark:text-text-primary-dark line-clamp-1 text-base leading-normal font-bold"
+            >
+              Aarav Patel
+            </p>
+            <p
+              class="text-text-secondary-light dark:text-text-secondary-dark line-clamp-2 text-sm leading-normal font-normal"
+            >
+              Innovate Inc.
+            </p>
+          </div>
+        </div>
+        <div class="shrink-0">
+          <span
+            class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark"
+            >chevron_right</span
+          >
+        </div>
+      </div>
+      <!-- Client Card 2 -->
+      <div
+        class="bg-card-light dark:bg-card-dark border-border-light dark:border-border-dark active:bg-background-light dark:active:bg-background-dark/50 flex min-h-[72px] cursor-pointer items-center justify-between gap-4 rounded-xl border p-4 shadow-sm"
+      >
+        <div class="flex items-center gap-4">
+          <div
+            class="bg-primary/20 text-primary dark:bg-primary/30 flex h-14 w-14 items-center justify-center rounded-full dark:text-white"
+            data-alt="Client initials PS"
+          >
+            <span class="text-xl font-bold">PS</span>
+          </div>
+          <div class="flex flex-col justify-center">
+            <p
+              class="text-text-primary-light dark:text-text-primary-dark line-clamp-1 text-base leading-normal font-bold"
+            >
+              Priya Sharma
+            </p>
+            <p
+              class="text-text-secondary-light dark:text-text-secondary-dark line-clamp-2 text-sm leading-normal font-normal"
+            >
+              Solutions LLC
+            </p>
+          </div>
+        </div>
+        <div class="shrink-0">
+          <span
+            class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark"
+            >chevron_right</span
+          >
+        </div>
+      </div>
+      <!-- Client Card 3 -->
+      <div
+        class="bg-card-light dark:bg-card-dark border-border-light dark:border-border-dark active:bg-background-light dark:active:bg-background-dark/50 flex min-h-[72px] cursor-pointer items-center justify-between gap-4 rounded-xl border p-4 shadow-sm"
+      >
+        <div class="flex items-center gap-4">
+          <div
+            class="bg-primary/20 text-primary dark:bg-primary/30 flex h-14 w-14 items-center justify-center rounded-full dark:text-white"
+            data-alt="Client initials RJ"
+          >
+            <span class="text-xl font-bold">RJ</span>
+          </div>
+          <div class="flex flex-col justify-center">
+            <p
+              class="text-text-primary-light dark:text-text-primary-dark line-clamp-1 text-base leading-normal font-bold"
+            >
+              Rohan Joshi
+            </p>
+            <p
+              class="text-text-secondary-light dark:text-text-secondary-dark line-clamp-2 text-sm leading-normal font-normal"
+            >
+              Global Tech
+            </p>
+          </div>
+        </div>
+        <div class="shrink-0">
+          <span
+            class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark"
+            >chevron_right</span
+          >
+        </div>
+      </div>
+      <!-- Client Card 4 -->
+      <div
+        class="bg-card-light dark:bg-card-dark border-border-light dark:border-border-dark active:bg-background-light dark:active:bg-background-dark/50 flex min-h-[72px] cursor-pointer items-center justify-between gap-4 rounded-xl border p-4 shadow-sm"
+      >
+        <div class="flex items-center gap-4">
+          <div
+            class="bg-primary/20 text-primary dark:bg-primary/30 flex h-14 w-14 items-center justify-center rounded-full dark:text-white"
+            data-alt="Client initials AG"
+          >
+            <span class="text-xl font-bold">AG</span>
+          </div>
+          <div class="flex flex-col justify-center">
+            <p
+              class="text-text-primary-light dark:text-text-primary-dark line-clamp-1 text-base leading-normal font-bold"
+            >
+              Anika Gupta
+            </p>
+            <p
+              class="text-text-secondary-light dark:text-text-secondary-dark line-clamp-2 text-sm leading-normal font-normal"
+            >
+              Enterprise Systems
+            </p>
+          </div>
+        </div>
+        <div class="shrink-0">
+          <span
+            class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark"
+            >chevron_right</span
+          >
+        </div>
+      </div>
+      <!-- Empty State Example (can be conditionally shown) -->
+      <!-- 
+            <div class="flex flex-col items-center justify-center pt-20 text-center">
+                <div class="flex size-20 items-center justify-center rounded-full bg-primary/10 text-primary dark:bg-primary/20 dark:text-white">
+                    <span class="material-symbols-outlined text-4xl">group</span>
+                </div>
+                <h3 class="mt-4 text-lg font-semibold text-text-primary-light dark:text-text-primary-dark">No clients found</h3>
+                <p class="mt-1 text-sm text-text-secondary-light dark:text-text-secondary-dark">Tap the '+' button to add your first client.</p>
+            </div>
+            -->
+    </div>
+    <!-- Floating Action Button -->
+    <div class="fixed right-6 bottom-6">
+      <button
+        class="bg-primary active:bg-primary/90 flex h-14 w-14 items-center justify-center rounded-full text-white shadow-lg"
+      >
+        <span class="material-symbols-outlined text-3xl">add</span>
+      </button>
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,246 @@
+---
+import Layout from '../layouts/Layout.astro'
+---
+
+<Layout pageTitle="Proyectos">
+  <div class="relative mx-auto flex h-auto min-h-screen w-full max-w-md flex-col overflow-x-hidden">
+    <!-- Top App Bar -->
+    <header
+      class="bg-background-light dark:bg-background-dark sticky top-0 z-10 flex items-center justify-between p-4 pb-2"
+    >
+      <h1
+        class="text-text-primary-light dark:text-text-primary-dark text-2xl leading-tight font-bold tracking-[-0.015em]"
+      >
+        Projects
+      </h1>
+      <div class="flex items-center gap-2">
+        <button
+          class="text-text-primary-light dark:text-text-primary-dark flex h-10 w-10 cursor-pointer items-center justify-center rounded-full"
+        >
+          <span class="material-symbols-outlined">search</span>
+        </button>
+        <button
+          class="bg-primary flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-white"
+        >
+          <span class="material-symbols-outlined">add</span>
+        </button>
+      </div>
+    </header>
+    <!-- Search Bar -->
+    <div class="px-4 py-3">
+      <label class="flex h-12 w-full min-w-40 flex-col">
+        <div
+          class="bg-chip-light dark:bg-chip-dark flex h-full w-full flex-1 items-stretch rounded-lg"
+        >
+          <div
+            class="text-text-secondary-light dark:text-text-secondary-dark flex items-center justify-center pl-4"
+          >
+            <span class="material-symbols-outlined text-2xl">search</span>
+          </div>
+          <input
+            class="form-input text-text-primary-light dark:text-text-primary-dark placeholder:text-text-secondary-light dark:placeholder:text-text-secondary-dark flex h-full w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg border-none bg-transparent px-2 text-base leading-normal font-normal focus:ring-0 focus:outline-0"
+            placeholder="Search by project name or client..."
+            value=""
+          />
+        </div>
+      </label>
+    </div>
+    <!-- Filter Chips -->
+    <div class="px-4">
+      <div class="flex gap-2 overflow-x-auto pb-3">
+        <div
+          class="bg-primary flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full pr-4 pl-4"
+        >
+          <p class="text-sm leading-normal font-medium text-white">All</p>
+        </div>
+        <div
+          class="bg-chip-light dark:bg-chip-dark flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full pr-4 pl-4"
+        >
+          <p
+            class="text-text-primary-light dark:text-text-primary-dark text-sm leading-normal font-medium"
+          >
+            Active
+          </p>
+        </div>
+        <div
+          class="bg-chip-light dark:bg-chip-dark flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full pr-4 pl-4"
+        >
+          <p
+            class="text-text-primary-light dark:text-text-primary-dark text-sm leading-normal font-medium"
+          >
+            Upcoming
+          </p>
+        </div>
+        <div
+          class="bg-chip-light dark:bg-chip-dark flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full pr-4 pl-4"
+        >
+          <p
+            class="text-text-primary-light dark:text-text-primary-dark text-sm leading-normal font-medium"
+          >
+            On Hold
+          </p>
+        </div>
+        <div
+          class="bg-chip-light dark:bg-chip-dark flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full pr-4 pl-4"
+        >
+          <p
+            class="text-text-primary-light dark:text-text-primary-dark text-sm leading-normal font-medium"
+          >
+            Completed
+          </p>
+        </div>
+      </div>
+    </div>
+    <!-- Project List -->
+    <main class="flex flex-col gap-4 p-4 pt-2">
+      <!-- Project Card 1: Active -->
+      <div
+        class="bg-card-light dark:bg-card-dark flex flex-col items-stretch justify-start gap-3 rounded-xl p-4 shadow-[0_0_4px_rgba(0,0,0,0.1)]"
+      >
+        <div class="flex items-start justify-between">
+          <div class="flex flex-col">
+            <p
+              class="text-text-primary-light dark:text-text-primary-dark text-lg leading-tight font-bold tracking-[-0.015em]"
+            >
+              Mobile App Redesign
+            </p>
+            <p
+              class="text-text-secondary-light dark:text-text-secondary-dark text-base leading-normal font-normal"
+            >
+              Innovate Corp.
+            </p>
+          </div>
+          <div
+            class="flex h-6 shrink-0 items-center justify-center gap-x-1.5 rounded-full bg-emerald-500/20 px-2.5"
+          >
+            <p class="text-xs font-medium text-emerald-500">In Progress</p>
+          </div>
+        </div>
+        <div class="flex flex-col gap-1">
+          <div class="flex justify-between">
+            <p class="text-text-secondary-light dark:text-text-secondary-dark text-sm">
+              Due: Oct 31, 2024
+            </p>
+            <p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium">
+              75%
+            </p>
+          </div>
+          <div class="bg-chip-light dark:bg-chip-dark h-2 w-full rounded-full">
+            <div class="h-2 rounded-full bg-emerald-500" style="width: 75%;"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Project Card 2: Upcoming -->
+      <div
+        class="bg-card-light dark:bg-card-dark flex flex-col items-stretch justify-start gap-3 rounded-xl p-4 shadow-[0_0_4px_rgba(0,0,0,0.1)]"
+      >
+        <div class="flex items-start justify-between">
+          <div class="flex flex-col">
+            <p
+              class="text-text-primary-light dark:text-text-primary-dark text-lg leading-tight font-bold tracking-[-0.015em]"
+            >
+              Website SEO Audit
+            </p>
+            <p
+              class="text-text-secondary-light dark:text-text-secondary-dark text-base leading-normal font-normal"
+            >
+              Marketing Solutions Ltd.
+            </p>
+          </div>
+          <div
+            class="flex h-6 shrink-0 items-center justify-center gap-x-1.5 rounded-full bg-blue-500/20 px-2.5"
+          >
+            <p class="text-xs font-medium text-blue-500">Upcoming</p>
+          </div>
+        </div>
+        <div class="flex flex-col gap-1">
+          <div class="flex justify-between">
+            <p class="text-text-secondary-light dark:text-text-secondary-dark text-sm">
+              Starts: Nov 15, 2024
+            </p>
+            <p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium">
+              0%
+            </p>
+          </div>
+          <div class="bg-chip-light dark:bg-chip-dark h-2 w-full rounded-full">
+            <div class="h-2 rounded-full bg-blue-500" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Project Card 3: On Hold -->
+      <div
+        class="bg-card-light dark:bg-card-dark flex flex-col items-stretch justify-start gap-3 rounded-xl p-4 shadow-[0_0_4px_rgba(0,0,0,0.1)]"
+      >
+        <div class="flex items-start justify-between">
+          <div class="flex flex-col">
+            <p
+              class="text-text-primary-light dark:text-text-primary-dark text-lg leading-tight font-bold tracking-[-0.015em]"
+            >
+              Cloud Infrastructure Migration
+            </p>
+            <p
+              class="text-text-secondary-light dark:text-text-secondary-dark text-base leading-normal font-normal"
+            >
+              Tech Pioneers Inc.
+            </p>
+          </div>
+          <div
+            class="flex h-6 shrink-0 items-center justify-center gap-x-1.5 rounded-full bg-amber-500/20 px-2.5"
+          >
+            <p class="text-xs font-medium text-amber-500">On Hold</p>
+          </div>
+        </div>
+        <div class="flex flex-col gap-1">
+          <div class="flex justify-between">
+            <p class="text-text-secondary-light dark:text-text-secondary-dark text-sm">
+              Due: Dec 20, 2024
+            </p>
+            <p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium">
+              40%
+            </p>
+          </div>
+          <div class="bg-chip-light dark:bg-chip-dark h-2 w-full rounded-full">
+            <div class="h-2 rounded-full bg-amber-500" style="width: 40%;"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Project Card 4: Completed -->
+      <div
+        class="bg-card-light dark:bg-card-dark flex flex-col items-stretch justify-start gap-3 rounded-xl p-4 shadow-[0_0_4px_rgba(0,0,0,0.1)]"
+      >
+        <div class="flex items-start justify-between">
+          <div class="flex flex-col">
+            <p
+              class="text-text-primary-light dark:text-text-primary-dark text-lg leading-tight font-bold tracking-[-0.015em]"
+            >
+              Q3 Financial Report
+            </p>
+            <p
+              class="text-text-secondary-light dark:text-text-secondary-dark text-base leading-normal font-normal"
+            >
+              Global Finance Group
+            </p>
+          </div>
+          <div
+            class="flex h-6 shrink-0 items-center justify-center gap-x-1.5 rounded-full bg-gray-500/20 px-2.5"
+          >
+            <p class="text-xs font-medium text-gray-500">Completed</p>
+          </div>
+        </div>
+        <div class="flex flex-col gap-1">
+          <div class="flex justify-between">
+            <p class="text-text-secondary-light dark:text-text-secondary-dark text-sm">
+              Completed: Sep 30, 2024
+            </p>
+            <p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium">
+              100%
+            </p>
+          </div>
+          <div class="bg-chip-light dark:bg-chip-dark h-2 w-full rounded-full">
+            <div class="h-2 rounded-full bg-gray-500" style="width: 100%;"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</Layout>
